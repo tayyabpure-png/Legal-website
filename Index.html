@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMC LAW CONSULTANTS | Legal Excellence & Tax Strategy</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =========================================
+           1. DESIGN TOKENS: PROFESSIONAL REBRAND
+           ========================================= */
+        :root {
+            --primary: #C5A059;      /* Metallic Gold */
+            --secondary: #1B263B;    /* Deep Navy */
+            --accent: #415A77;       /* Slate Blue */
+            --bg-dark: #0D1B2A;
+            --bg-card: #1B263B;
+            --bg-nav: rgba(13, 27, 42, 0.98);
+            --text-main: #E0E1DD;
+            --text-muted: #A0A0A0;
+            --grad: linear-gradient(135deg, #C5A059, #8E6E37);
+            --shadow: 0 10px 40px rgba(0,0,0,0.6);
+            --border: 1px solid rgba(197, 160, 89, 0.2);
+            --radius: 4px; /* Sharper corners for legal authority */
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg-dark); color: var(--text-main); line-height: 1.7; overflow-x: hidden; }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 30px; }
+        .section-padding { padding: 100px 0; }
+        .text-center { text-align: center; }
+        .grad-text { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; }
+        
+        /* =========================================
+           2. NAVIGATION
+           ========================================= */
+        nav {
+            position: fixed; top: 0; width: 100%; height: 80px;
+            display: flex; align-items: center; z-index: 2000;
+            transition: var(--transition); border-bottom: var(--border);
+            background: var(--bg-nav);
+        }
+        .nav-wrapper { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Playfair Display'; font-size: 1.8rem; font-weight: 700; letter-spacing: 1px; color: #fff; }
+        .logo span { color: var(--primary); }
+        .nav-links { display: flex; gap: 35px; }
+        .nav-links a { font-weight: 500; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
+        .nav-links a:hover { color: var(--primary); }
+
+        .btn-consult {
+            padding: 12px 25px; background: var(--grad); color: #000;
+            font-weight: 700; border-radius: var(--radius); border: none; cursor: pointer;
+            text-transform: uppercase; font-size: 0.8rem; transition: var(--transition);
+        }
+        .btn-consult:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(197, 160, 89, 0.3); }
+
+        /* =========================================
+           3. HERO SECTION
+           ========================================= */
+        #home {
+            height: 90vh; position: relative;
+            display: flex; align-items: center; justify-content: flex-start;
+        }
+        .hero-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(90deg, var(--bg-dark) 30%, transparent), 
+                        url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-position: center; z-index: -1;
+        }
+        .hero-content { max-width: 700px; }
+        .hero-content h1 { font-family: 'Playfair Display'; font-size: 4.5rem; line-height: 1.1; margin-bottom: 25px; }
+        .hero-content p { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 35px; border-left: 3px solid var(--primary); padding-left: 20px; }
+
+        /* =========================================
+           4. PRACTICE AREAS (FORMERLY MENU)
+           ========================================= */
+        .practice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .practice-card {
+            background: var(--bg-card); padding: 40px; border-radius: var(--radius);
+            border: var(--border); transition: var(--transition);
+        }
+        .practice-card:hover { border-color: var(--primary); background: #1f2b44; }
+        .practice-icon { font-size: 2.5rem; color: var(--primary); margin-bottom: 20px; }
+        .practice-card h3 { font-family: 'Playfair Display'; font-size: 1.5rem; margin-bottom: 15px; }
+
+        /* =========================================
+           5. CONTACT & FOOTER
+           ========================================= */
+        #contact { background: #08111a; }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+        .form-control {
+            width: 100%; padding: 15px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            color: #fff; margin-bottom: 20px;
+        }
+        footer { padding: 60px 0; border-top: var(--border); background: var(--bg-dark); }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">SMC<span>LAW</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#practice">Practice Areas</a></li>
+                <li><a href="#about">About Firm</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="btn-consult" onclick="location.href='#contact'">Request Consultation</button>
+        </div>
+    </nav>
+
+    <section id="home">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <span class="grad-text" style="letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem;">Integrity. Precision. Results.</span>
+                <h1>Strategic Legal <br> Solutions.</h1>
+                <p>Providing expert legal consultancy and tax advisory services. We navigate the complexities of corporate law so you can focus on growth.</p>
+                <a href="#practice" class="btn-consult" style="padding: 15px 40px;">Explore Services</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="practice" class="section-padding container">
+        <div class="text-center reveal" style="margin-bottom: 60px;">
+            <h2 style="font-family: 'Playfair Display'; font-size: 3rem;">Practice <span class="grad-text">Areas</span></h2>
+        </div>
+        <div class="practice-grid">
+            <div class="practice-card reveal">
+                <div class="practice-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                <h3>Corporate Law</h3>
+                <p>Full-spectrum legal support for business formation, mergers, and contractual compliance.</p>
+            </div>
+            <div class="practice-card reveal" style="transition-delay: 0.1s;">
+                <div class="practice-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                <h3>Tax Consultancy</h3>
+                <p>Strategic tax planning and dispute resolution for high-net-worth individuals and enterprises.</p>
+            </div>
+            <div class="practice-card reveal" style="transition-delay: 0.2s;">
+                <div class="practice-icon"><i class="fa-solid fa-handshake"></i></div>
+                <h3>SMC Advisory</h3>
+                <p>Specialized legal frameworks for Single Member Companies (SMC) and startups.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="reveal">
+                    <h2 style="font-family: 'Playfair Display'; font-size: 2.5rem; margin-bottom: 20px;">Book a <span class="grad-text">Consultation</span></h2>
+                    <p style="margin-bottom: 30px;">Speak with our lead consultants today to secure your business assets.</p>
+                    <div style="margin-bottom: 15px;"><i class="fa-solid fa-phone color-primary"></i> +92 3XX XXXXXXX</div>
+                    <div style="margin-bottom: 15px;"><i class="fa-solid fa-envelope color-primary"></i> office@smclaw.com</div>
+                    <div><i class="fa-solid fa-location-dot color-primary"></i> Sialkot, Pakistan</div>
+                </div>
+                <div class="reveal">
+                    <form id="contactForm">
+                        <input type="text" class="form-control" placeholder="Full Name" required>
+                        <input type="email" class="form-control" placeholder="Email Address" required>
+                        <select class="form-control">
+                            <option>Taxation Advice</option>
+                            <option>Corporate Registration</option>
+                            <option>Litigation Support</option>
+                        </select>
+                        <textarea class="form-control" rows="5" placeholder="Case Overview"></textarea>
+                        <button type="submit" class="btn-consult" style="width: 100%;">Schedule Meeting</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center">
+        <div class="container">
+            <div class="logo" style="margin-bottom: 20px;">SMC<span>LAW</span></div>
+            <p style="color: var(--text-muted); font-size: 0.8rem;">&copy; 2026 SMC Law Consultant Company. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            let reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(el => {
+                let revealTop = el.getBoundingClientRect().top;
+                if(revealTop < window.innerHeight - 50) el.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
